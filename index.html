@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Question for Felicia 💕</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1a0510 0%, #3d0a24 50%, #1a0510 100%);
+    color: #f7e8ee;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .screen {
+    display: none;
+    width: 100%;
+    max-width: 480px;
+    text-align: center;
+    animation: fadeUp .5s ease;
+  }
+  .screen.active { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  h1 {
+    font-size: 2rem;
+    font-weight: normal;
+    letter-spacing: .5px;
+    margin-bottom: 10px;
+    color: #ffd6e4;
+  }
+  h2 {
+    font-size: 1.5rem;
+    font-weight: normal;
+    color: #ffd6e4;
+    margin-bottom: 6px;
+  }
+  .sub {
+    font-style: italic;
+    color: #d9a7b8;
+    margin-bottom: 28px;
+    font-size: 1.05rem;
+    line-height: 1.5;
+  }
+  .heart { font-size: 3.4rem; display: block; margin-bottom: 14px; }
+
+  button, .btn {
+    display: block;
+    width: 100%;
+    margin: 12px 0;
+    padding: 15px 20px;
+    font-family: inherit;
+    font-size: 1.08rem;
+    border: 1px solid #c86a8f;
+    border-radius: 40px;
+    background: rgba(200, 106, 143, 0.12);
+    color: #ffe4ee;
+    cursor: pointer;
+    transition: all .25s ease;
+  }
+  button:hover, .btn:hover {
+    background: #c86a8f;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(200, 106, 143, 0.35);
+  }
+  button.chosen {
+    background: #c86a8f;
+    border-color: #ffd6e4;
+  }
+
+  .continue {
+    font-size: 1.15rem;
+    padding: 17px 26px;
+    background: linear-gradient(135deg, #c86a8f, #8f2d56);
+    border: none;
+    letter-spacing: 1px;
+  }
+
+  .back {
+    display: inline-block;
+    width: auto;
+    margin-top: 26px;
+    padding: 9px 26px;
+    font-size: .95rem;
+    border-color: #7a4560;
+    color: #d9a7b8;
+    background: transparent;
+  }
+  .back:hover { background: rgba(122, 69, 96, 0.25); box-shadow: none; }
+
+  .dishes { text-align: left; }
+  .dishes small { font-size: .72rem; color: #d9a7b8; font-style: italic; }
+  .group-label {
+    margin: 20px 0 4px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: .8rem;
+    color: #b57d94;
+    text-align: center;
+  }
+
+  .wa-note {
+    margin-top: 18px;
+    font-size: .9rem;
+    color: #b57d94;
+    font-style: italic;
+  }
+
+  a.btn {
+    text-decoration: none;
+    background: linear-gradient(135deg, #2fb14e, #1f8a3a);
+    border: none;
+    text-align: center;
+    font-size: 1.15rem;
+  }
+  a.btn:hover { box-shadow: 0 6px 20px rgba(47, 177, 78, 0.35); }
+
+  .copy {
+    background: transparent;
+    border-color: #4a6b8a;
+    color: #a8c4dd;
+    font-size: .95rem;
+  }
+  .copy:hover { background: rgba(74, 107, 138, 0.25); }
+</style>
+</head>
+<body>
+
+<!-- SCREEN 1 · HELLO -->
+<div class="screen active" id="s-hello">
+  <span class="heart">💌</span>
+  <h1>Hello Felicia</h1>
+  <p class="sub">Someone would like to steal<br>a little of your time…</p>
+  <button class="continue" onclick="go('s-choice')">Click to Continue 💗</button>
+</div>
+
+<!-- SCREEN 2 · MAIN CHOICE -->
+<div class="screen" id="s-choice">
+  <span class="heart">❤️</span>
+  <h2>Will you go on a date with me?</h2>
+  <p class="sub">Choose what would make you happiest, my lady.</p>
+  <button onclick="go('s-movies')">🎬 &nbsp;Watch Movies</button>
+  <button onclick="go('s-restaurant')">🍽️ &nbsp;Go to a Restaurant</button>
+  <button class="back" onclick="go('s-hello')">← Back</button>
+</div>
+
+<!-- SCREEN 3 · MOVIES -->
+<div class="screen" id="s-movies">
+  <h2>🎬 A movie night it could be</h2>
+  <p class="sub">Pick a film showing now, one coming soon, or just a mood.</p>
+  <div class="dishes">
+    <div class="group-label">🍿 In Cinemas Now</div>
+    <button class="pick" data-choice="Movies · The Hunger Games: Sunrise on the Reaping (in cinemas now)" onclick="pick(this)">🏹 &nbsp;The Hunger Games: Sunrise on the Reaping</button>
+    <button class="pick" data-choice="Movies · Focker In-Law (in cinemas now)" onclick="pick(this)">👨‍👧 &nbsp;Focker In-Law</button>
+    <button class="pick" data-choice="Movies · Violent Night 2 (in cinemas now)" onclick="pick(this)">🎅 &nbsp;Violent Night 2</button>
+    <button class="pick" data-choice="Movies · Hexed (in cinemas now)" onclick="pick(this)">✨ &nbsp;Hexed</button>
+    <button class="pick" data-choice="Movies · Spider-Man: Brand New Day (in cinemas now)" onclick="pick(this)">🕷️ &nbsp;Spider-Man: Brand New Day</button>
+    <div class="group-label">⏳ Coming Soon to Cinemas</div>
+    <button class="pick" data-choice="Movies · Avengers: Doomsday (opens Dec 18)" onclick="pick(this)">🛡️ &nbsp;Avengers: Doomsday <small>Dec 18</small></button>
+    <button class="pick" data-choice="Movies · Dune: Part Three (opens Dec 18)" onclick="pick(this)">🏜️ &nbsp;Dune: Part Three <small>Dec 18</small></button>
+    <button class="pick" data-choice="Movies · The Angry Birds Movie 3 (opens Dec 23)" onclick="pick(this)">🐦 &nbsp;The Angry Birds Movie 3 <small>Dec 23</small></button>
+    <button class="pick" data-choice="Movies · Jumanji: Open World (opens Dec 25)" onclick="pick(this)">🎲 &nbsp;Jumanji: Open World <small>Dec 25</small></button>
+    <button class="pick" data-choice="Movies · Children of Blood and Bone (opens Jan 2027)" onclick="pick(this)">🦁 &nbsp;Children of Blood and Bone <small>Jan 2027</small></button>
+    <div class="group-label">🎭 Or Just Pick a Mood</div>
+    <button class="pick" data-choice="Movies · Action" onclick="pick(this)">💥 &nbsp;Action</button>
+    <button class="pick" data-choice="Movies · Romance" onclick="pick(this)">💞 &nbsp;Romance</button>
+    <button class="pick" data-choice="Movies · Comedy" onclick="pick(this)">😂 &nbsp;Comedy</button>
+    <button class="pick" data-choice="Movies · Horror" onclick="pick(this)">👻 &nbsp;Horror</button>
+    <button class="pick" data-choice="Movies · Sci‑Fi" onclick="pick(this)">🚀 &nbsp;Sci‑Fi</button>
+  </div>
+  <div id="send-movies" style="display:none;">
+    <a class="btn" id="wa-movies" href="#">📱 &nbsp;Send my choice</a>
+    <p class="wa-note">Your answer will open in WhatsApp — just press send. 💕</p>
+  </div>
+  <button class="back" onclick="go('s-choice')">← Back</button>
+</div>
+
+<!-- SCREEN 4 · RESTAURANT -->
+<div class="screen" id="s-restaurant">
+  <h2>🍽️ Dinner at a restaurant</h2>
+  <p class="sub">Local flavours or something from abroad, my lady?</p>
+  <button onclick="go('s-local')">🇬🇭 &nbsp;Local Ghanaian Dishes</button>
+  <button onclick="go('s-foreign')">🌍 &nbsp;Foreign Dishes</button>
+  <button class="back" onclick="go('s-choice')">← Back</button>
+</div>
+
+<!-- SCREEN 5 · LOCAL -->
+<div class="screen" id="s-local">
+  <h2>🇬🇭 Local Ghanaian Dishes</h2>
+  <p class="sub">Choose the one that makes your heart smile.</p>
+  <div class="dishes">
+    <button class="pick" data-choice="Restaurant (Local) · Jollof Rice" onclick="pick(this)">🍛 &nbsp;Jollof Rice</button>
+    <button class="pick" data-choice="Restaurant (Local) · Waakye" onclick="pick(this)">🍚 &nbsp;Waakye</button>
+    <button class="pick" data-choice="Restaurant (Local) · Banku &amp; Tilapia" onclick="pick(this)">🐟 &nbsp;Banku &amp; Tilapia</button>
+    <button class="pick" data-choice="Restaurant (Local) · Fufu &amp; Light Soup" onclick="pick(this)">🍲 &nbsp;Fufu &amp; Light Soup</button>
+    <button class="pick" data-choice="Restaurant (Local) · Kenkey &amp; Fried Fish" onclick="pick(this)">🌽 &nbsp;Kenkey &amp; Fried Fish</button>
+    <button class="pick" data-choice="Restaurant (Local) · Red Red" onclick="pick(this)">🫘 &nbsp;Red Red</button>
+    <button class="pick" data-choice="Restaurant (Local) · Ampesi" onclick="pick(this)">🍠 &nbsp;Ampesi</button>
+    <button class="pick" data-choice="Restaurant (Local) · Tuo Zaafi" onclick="pick(this)">🥣 &nbsp;Tuo Zaafi</button>
+  </div>
+  <div id="send-local" style="display:none;">
+    <a class="btn" id="wa-local" href="#">📱 &nbsp;Send my choice</a>
+    <p class="wa-note">Your answer will open in WhatsApp — just press send. 💕</p>
+  </div>
+  <button class="back" onclick="go('s-restaurant')">← Back</button>
+</div>
+
+<!-- SCREEN 6 · FOREIGN -->
+<div class="screen" id="s-foreign">
+  <h2>🌍 Foreign Dishes</h2>
+  <p class="sub">Something from far away, just for you.</p>
+  <div class="dishes">
+    <button class="pick" data-choice="Restaurant (Foreign) · Fried Rice &amp; Chicken" onclick="pick(this)">🍗 &nbsp;Fried Rice &amp; Chicken</button>
+    <button class="pick" data-choice="Restaurant (Foreign) · Pizza" onclick="pick(this)">🍕 &nbsp;Pizza</button>
+    <button class="pick" data-choice="Restaurant (Foreign) · Pasta (Creamy Alfredo)" onclick="pick(this)">🍝 &nbsp;Pasta (Creamy Alfredo)</button>
+    <button class="pick" data-choice="Restaurant (Foreign) · Chinese Noodles &amp; Chicken" onclick="pick(this)">🥡 &nbsp;Chinese Noodles &amp; Chicken</button>
+  </div>
+  <div id="send-foreign" style="display:none;">
+    <a class="btn" id="wa-foreign" href="#">📱 &nbsp;Send my choice</a>
+    <p class="wa-note">Your answer will open in WhatsApp — just press send. 💕</p>
+  </div>
+  <button class="back" onclick="go('s-restaurant')">← Back</button>
+</div>
+
+<script>
+  const WHATSAPP_NUMBER = "233578452200"; // your number 0578452200
+  const SENDER = "— Felicia 💕";
+
+  function go(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function pick(btn) {
+    // unhighlight siblings
+    btn.closest('.dishes').querySelectorAll('.pick').forEach(b => b.classList.remove('chosen'));
+    btn.classList.add('chosen');
+
+    const choice = btn.dataset.choice;
+    const msg = encodeURIComponent("My date choice: " + choice + " " + SENDER);
+
+    // reveal + wire the send button on whichever screen we're on
+    const screen = btn.closest('.screen');
+    const sendBox = screen.querySelector('[id^="send-"]');
+    const waLink = screen.querySelector('a[id^="wa-"]');
+    sendBox.style.display = 'block';
+    waLink.href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + msg;
+    sendBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+</script>
+
+</body>
+</html>
